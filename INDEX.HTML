@@ -1,0 +1,2965 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>tanisa.txt ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+    <style>
+      /* =====================================================
+       RESET
+    ===================================================== */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #fffef9;
+        color: #31566d;
+        overflow-x: hidden;
+      }
+
+      body.locked {
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      /* =====================================================
+       LOADING
+    ===================================================== */
+
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: radial-gradient(circle at 15% 20%, #c9efff, transparent 28%), radial-gradient(circle at 85% 80%, #fff0a1, transparent 28%), #fffef9;
+
+        transition:
+          opacity 0.7s ease,
+          visibility 0.7s ease;
+      }
+
+      #loading.done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .loader {
+        text-align: center;
+      }
+
+      .loader-icon {
+        font-size: 43px;
+        animation: heartbeat 1s infinite;
+      }
+
+      .loader-text {
+        margin-top: 14px;
+
+        color: #6992a7;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: 3px;
+      }
+
+      .loader-bar {
+        width: 150px;
+        height: 4px;
+
+        margin: 15px auto 0;
+
+        overflow: hidden;
+
+        border-radius: 20px;
+
+        background: #e4f4fa;
+      }
+
+      .loader-bar::after {
+        content: "";
+
+        display: block;
+
+        width: 45%;
+        height: 100%;
+
+        border-radius: inherit;
+
+        background: #6fc8ed;
+
+        animation: loading 1.2s infinite;
+      }
+
+      /* =====================================================
+       LOGIN
+    ===================================================== */
+
+      #login {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        background: radial-gradient(circle at 10% 20%, rgba(143, 222, 250, 0.7), transparent 27%), radial-gradient(circle at 90% 80%, rgba(255, 232, 115, 0.55), transparent 30%), #fffef9;
+
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+
+      #login.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .login-decoration {
+        position: absolute;
+
+        font-size: 27px;
+
+        opacity: 0.65;
+
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .login-d1 {
+        top: 13%;
+        left: 10%;
+      }
+
+      .login-d2 {
+        top: 22%;
+        right: 12%;
+
+        animation-delay: -2s;
+      }
+
+      .login-d3 {
+        bottom: 17%;
+        left: 16%;
+
+        animation-delay: -3s;
+      }
+
+      .login-d4 {
+        right: 12%;
+        bottom: 20%;
+
+        animation-delay: -1s;
+      }
+
+      .login-box {
+        width: min(420px, 100%);
+
+        padding: 43px 28px 30px;
+
+        text-align: center;
+
+        border-radius: 34px;
+
+        background: rgba(255, 255, 255, 0.92);
+
+        border: 2px solid rgba(117, 202, 234, 0.18);
+
+        box-shadow: 0 35px 90px rgba(55, 125, 155, 0.16);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+
+        animation: loginEnter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .lock {
+        width: 76px;
+        height: 76px;
+
+        display: grid;
+        place-items: center;
+
+        margin: auto;
+
+        border-radius: 24px;
+
+        background: #e2f6ff;
+
+        font-size: 32px;
+
+        box-shadow: 7px 8px 0 #fff0a0;
+
+        animation: lockFloat 3s infinite;
+      }
+
+      .login-label {
+        margin-top: 22px;
+
+        color: #65a0bd;
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: 3px;
+      }
+
+      .login-box h1 {
+        margin-top: 10px;
+
+        color: #2b617e;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: 46px;
+
+        line-height: 1;
+      }
+
+      .login-box h1 span {
+        color: #d7b72e;
+
+        font-style: italic;
+      }
+
+      .login-box p {
+        max-width: 310px;
+
+        margin: 15px auto 25px;
+
+        color: #82949e;
+
+        font-size: 13px;
+
+        line-height: 1.8;
+      }
+
+      #password {
+        width: 100%;
+
+        padding: 16px 18px;
+
+        border: 2px solid #e0f1f7;
+
+        border-radius: 17px;
+
+        outline: none;
+
+        background: #fbfeff;
+
+        color: #315e77;
+
+        text-align: center;
+
+        font-size: 13px;
+
+        transition: 0.3s;
+      }
+
+      #password:focus {
+        border-color: #76caec;
+
+        box-shadow: 0 0 0 5px rgba(118, 202, 236, 0.12);
+      }
+
+      .login-button {
+        width: 100%;
+
+        margin-top: 12px;
+
+        padding: 16px;
+
+        border: none;
+
+        border-radius: 17px;
+
+        background: #6fc8ed;
+
+        color: white;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        cursor: pointer;
+
+        box-shadow: 0 13px 28px rgba(70, 172, 218, 0.23);
+
+        transition: 0.3s;
+      }
+
+      .login-button:hover {
+        transform: translateY(-3px);
+      }
+
+      .login-button:active {
+        transform: scale(0.97);
+      }
+
+      .login-button:disabled {
+        opacity: 0.8;
+        cursor: wait;
+        transform: none;
+      }
+
+      #wrong {
+        height: 17px;
+
+        margin-top: 11px;
+
+        color: #c5a02b;
+
+        font-size: 10px;
+
+        opacity: 0;
+      }
+
+      #wrong.show {
+        opacity: 1;
+
+        animation: shake 0.4s;
+      }
+
+      .hint {
+        margin-top: 16px;
+
+        color: #a3b0b7;
+
+        font-size: 10px;
+      }
+
+      /* =====================================================
+       FALLING FLOWERS
+    ===================================================== */
+
+      #flower-container {
+        position: fixed;
+        inset: 0;
+
+        z-index: 10000;
+
+        overflow: hidden;
+
+        pointer-events: none;
+      }
+
+      .flower {
+        position: absolute;
+
+        top: -60px;
+
+        user-select: none;
+
+        opacity: 0;
+
+        animation: flowerFall linear forwards;
+      }
+
+      .flower span {
+        display: block;
+
+        animation: flowerSpin ease-in-out infinite alternate;
+      }
+
+      @keyframes flowerFall {
+        0% {
+          opacity: 0;
+
+          transform: translateY(-70px) translateX(0);
+        }
+
+        8% {
+          opacity: 0.9;
+        }
+
+        88% {
+          opacity: 0.75;
+        }
+
+        100% {
+          opacity: 0;
+
+          transform: translateY(110vh) translateX(var(--drift));
+        }
+      }
+
+      @keyframes flowerSpin {
+        from {
+          transform: rotate(-25deg) scale(0.9);
+        }
+
+        to {
+          transform: rotate(30deg) scale(1.1);
+        }
+      }
+
+      /* =====================================================
+       MODERN MOOD NOTIFICATION
+    ===================================================== */
+
+      #mood-notification {
+        position: fixed;
+
+        top: 18px;
+        left: 50%;
+
+        z-index: 9000;
+
+        width: min(440px, calc(100% - 28px));
+
+        display: grid;
+
+        grid-template-columns: auto 1fr auto;
+
+        align-items: center;
+
+        gap: 13px;
+
+        padding: 12px 13px 12px 12px;
+
+        border: 1px solid rgba(89, 177, 216, 0.18);
+
+        border-radius: 22px;
+
+        background: rgba(255, 255, 255, 0.88);
+
+        box-shadow:
+          0 18px 55px rgba(48, 118, 149, 0.18),
+          0 3px 12px rgba(48, 118, 149, 0.06);
+
+        backdrop-filter: blur(22px);
+
+        -webkit-backdrop-filter: blur(22px);
+
+        transform: translate(-50%, -160%) scale(0.88);
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        transition:
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.3s ease;
+      }
+
+      #mood-notification.show {
+        transform: translate(-50%, 0) scale(1);
+
+        opacity: 1;
+      }
+
+      .notification-icon {
+        width: 45px;
+        height: 45px;
+
+        display: grid;
+
+        place-items: center;
+
+        border-radius: 16px;
+
+        background: linear-gradient(135deg, #e1f7ff, #fff8c9);
+
+        font-size: 21px;
+
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+
+        animation: notificationIcon 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+
+      .notification-content {
+        min-width: 0;
+      }
+
+      .notification-title {
+        color: #315f78;
+
+        font-size: 11px;
+
+        font-weight: 800;
+      }
+
+      .notification-text {
+        margin-top: 3px;
+
+        color: #81939d;
+
+        font-size: 9.5px;
+
+        line-height: 1.5;
+      }
+
+      .notification-close {
+        width: 27px;
+        height: 27px;
+
+        display: grid;
+
+        place-items: center;
+
+        border: none;
+
+        border-radius: 50%;
+
+        background: #f1f8fb;
+
+        color: #7d99a6;
+
+        font-size: 15px;
+
+        cursor: pointer;
+
+        transition: 0.25s;
+      }
+
+      .notification-close:hover {
+        background: #e4f5fb;
+
+        transform: rotate(90deg);
+      }
+
+      #mood-notification::after {
+        content: "";
+
+        position: absolute;
+
+        left: 13px;
+        right: 13px;
+        bottom: 5px;
+
+        height: 2px;
+
+        border-radius: 20px;
+
+        background: #d9f2fb;
+
+        transform: scaleX(0);
+
+        transform-origin: left;
+      }
+
+      #mood-notification.show::after {
+        animation: notificationTimer 4.2s linear forwards;
+      }
+
+      /* =====================================================
+       BACKGROUND
+    ===================================================== */
+
+      .background {
+        position: fixed;
+        inset: 0;
+
+        z-index: -5;
+
+        overflow: hidden;
+
+        pointer-events: none;
+      }
+
+      .blob {
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(3px);
+
+        opacity: 0.45;
+
+        animation: blobMove 10s infinite;
+      }
+
+      .blob-one {
+        width: 280px;
+        height: 280px;
+
+        top: 35%;
+        left: -130px;
+
+        background: #ccefff;
+      }
+
+      .blob-two {
+        width: 230px;
+        height: 230px;
+
+        right: -90px;
+        top: 60%;
+
+        background: #fff0a5;
+
+        animation-delay: -4s;
+      }
+
+      /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+      nav {
+        position: fixed;
+
+        top: 16px;
+        left: 50%;
+
+        z-index: 500;
+
+        width: min(1000px, calc(100% - 25px));
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 12px 15px 12px 20px;
+
+        border: 1px solid rgba(80, 177, 215, 0.16);
+
+        border-radius: 100px;
+
+        background: rgba(255, 255, 255, 0.83);
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        box-shadow: 0 15px 45px rgba(48, 120, 150, 0.1);
+
+        opacity: 0;
+
+        transform: translate(-50%, -20px);
+
+        transition: 0.8s ease;
+      }
+
+      nav.show {
+        opacity: 1;
+
+        transform: translate(-50%, 0);
+      }
+
+      .logo {
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        color: #315f78;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+        letter-spacing: -0.3px;
+      }
+
+      .logo b {
+        color: #e1bf37;
+
+        font-size: 17px;
+
+        transition: 0.3s;
+      }
+
+      .logo:hover b {
+        transform: rotate(15deg) scale(1.15);
+      }
+
+      .logo-dot {
+        width: 7px;
+        height: 7px;
+
+        border-radius: 50%;
+
+        background: #73c9ed;
+
+        box-shadow: 0 0 0 4px #e7f8ff;
+
+        animation: logoPulse 2s infinite;
+      }
+
+      nav ul {
+        display: flex;
+
+        gap: 20px;
+
+        list-style: none;
+      }
+
+      nav a {
+        color: #708792;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        transition: 0.25s;
+      }
+
+      nav a:hover {
+        color: #2399cf;
+      }
+
+      /* =====================================================
+       HERO
+    ===================================================== */
+
+      .hero {
+        min-height: 100svh;
+
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 130px 20px 80px;
+
+        overflow: hidden;
+
+        background: radial-gradient(circle at 10% 35%, #d8f5ff, transparent 25%), radial-gradient(circle at 90% 70%, #fff4b1, transparent 23%);
+      }
+
+      .hero-content {
+        width: min(900px, 100%);
+
+        position: relative;
+
+        text-align: center;
+
+        transition: transform 0.15s ease;
+      }
+
+      .hero-star {
+        position: absolute;
+
+        color: #dfbd31;
+
+        animation: starFloat 3s infinite;
+      }
+
+      .star-1 {
+        top: 20%;
+        left: 9%;
+
+        font-size: 25px;
+      }
+
+      .star-2 {
+        right: 9%;
+        bottom: 20%;
+
+        font-size: 17px;
+
+        animation-delay: -1.5s;
+      }
+
+      .badge {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 9px 15px;
+
+        border: 1px solid #e1f4fa;
+
+        border-radius: 100px;
+
+        background: rgba(255, 255, 255, 0.88);
+
+        color: #56859b;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        box-shadow: 0 12px 30px rgba(50, 130, 160, 0.09);
+
+        animation: fadeUp 0.8s 0.15s both;
+      }
+
+      .hero-title {
+        margin-top: 28px;
+
+        color: #285d7b;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: clamp(65px, 13vw, 145px);
+
+        line-height: 0.83;
+
+        letter-spacing: -6px;
+
+        animation: titleEnter 1s 0.25s both;
+      }
+
+      .hero-title span {
+        display: inline-block;
+
+        color: #dfbd32;
+
+        font-style: italic;
+
+        animation: titleWiggle 5s 1.5s infinite;
+      }
+
+      .hero-description {
+        max-width: 600px;
+
+        margin: 32px auto 0;
+
+        color: #718692;
+
+        font-size: 14px;
+
+        line-height: 1.9;
+
+        animation: fadeUp 0.8s 0.45s both;
+      }
+
+      .hero-description b {
+        color: #47758d;
+      }
+
+      .hero-buttons {
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 11px;
+
+        margin-top: 28px;
+
+        animation: fadeUp 0.8s 0.6s both;
+      }
+
+      .hero-button {
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 14px 20px;
+
+        border-radius: 100px;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        transition: 0.3s;
+      }
+
+      .hero-button.blue {
+        color: white;
+
+        background: #70c8ed;
+
+        box-shadow: 0 12px 28px rgba(64, 166, 211, 0.22);
+      }
+
+      .hero-button.yellow {
+        color: #6d5d1d;
+
+        background: #fff0a4;
+      }
+
+      .hero-button:hover {
+        transform: translateY(-4px) rotate(-1deg);
+      }
+
+      .scroll {
+        position: absolute;
+
+        left: 50%;
+        bottom: 23px;
+
+        transform: translateX(-50%);
+
+        color: #9aabb3;
+
+        font-size: 9px;
+
+        font-weight: 700;
+
+        letter-spacing: 2px;
+
+        animation: scrollBounce 2s infinite;
+      }
+
+      .scroll span {
+        display: block;
+
+        margin-top: 7px;
+
+        font-size: 15px;
+      }
+
+      /* =====================================================
+       GENERAL
+    ===================================================== */
+
+      section {
+        position: relative;
+
+        padding: 105px 20px;
+      }
+
+      .container {
+        width: min(1080px, 100%);
+
+        margin: auto;
+      }
+
+      .section-heading {
+        margin-bottom: 45px;
+
+        text-align: center;
+      }
+
+      .tag {
+        display: inline-block;
+
+        padding: 7px 12px;
+
+        border-radius: 100px;
+
+        background: #e5f7ff;
+
+        color: #508aa7;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+      }
+
+      .tag.yellow {
+        background: #fff5bd;
+
+        color: #8c7824;
+      }
+
+      .section-title {
+        margin-top: 14px;
+
+        color: #285e7b;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: clamp(38px, 6vw, 65px);
+
+        line-height: 1;
+      }
+
+      .section-description {
+        max-width: 570px;
+
+        margin: 14px auto 0;
+
+        color: #7b909d;
+
+        font-size: 13px;
+
+        line-height: 1.8;
+      }
+
+      /* =====================================================
+       REVEAL
+    ===================================================== */
+
+      .reveal {
+        opacity: 0;
+
+        transform: translateY(40px) scale(0.98);
+
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .reveal.show {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+      }
+
+      /* =====================================================
+       MOOD
+    ===================================================== */
+
+      .game {
+        background: #eaf8ff;
+
+        overflow: hidden;
+      }
+
+      .game::before {
+        content: "✦";
+
+        position: absolute;
+
+        top: 60px;
+        left: 8%;
+
+        color: #e3c943;
+
+        font-size: 30px;
+
+        animation: starFloat 3s infinite;
+      }
+
+      .game::after {
+        content: "✿";
+
+        position: absolute;
+
+        right: 7%;
+        bottom: 55px;
+
+        color: #75c9e9;
+
+        font-size: 45px;
+
+        opacity: 0.45;
+
+        animation: starFloat 4s infinite;
+      }
+
+      .game-box {
+        width: min(800px, 100%);
+
+        margin: auto;
+
+        padding: 38px 32px;
+
+        text-align: center;
+
+        border-radius: 32px;
+
+        background: white;
+
+        box-shadow: 0 25px 55px rgba(55, 125, 155, 0.11);
+      }
+
+      .game-box h3 {
+        color: #315f78;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: 31px;
+      }
+
+      .game-box p {
+        max-width: 480px;
+
+        margin: 10px auto 22px;
+
+        color: #81939e;
+
+        font-size: 12px;
+
+        line-height: 1.8;
+      }
+
+      .mood-buttons {
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+      }
+
+      .mood-button {
+        padding: 13px 17px;
+
+        border: 2px solid #e2f2f8;
+
+        border-radius: 100px;
+
+        background: #fafeff;
+
+        color: #55778a;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        cursor: pointer;
+
+        transition: 0.25s;
+      }
+
+      .mood-button:hover {
+        border-color: #83d0ec;
+
+        background: #e8f8ff;
+
+        transform: translateY(-3px) rotate(-1deg);
+      }
+
+      .mood-button:active {
+        transform: scale(0.94);
+      }
+
+      /* =====================================================
+       PHOTOS
+    ===================================================== */
+
+      .photos {
+        background: #fffef9;
+      }
+
+      .photo-grid {
+        display: grid;
+
+        grid-template-columns: repeat(12, 1fr);
+
+        gap: 24px;
+      }
+
+      .photo {
+        position: relative;
+
+        padding: 10px 10px 15px;
+
+        background: white;
+
+        border-radius: 7px;
+
+        box-shadow: 0 20px 45px rgba(42, 118, 153, 0.12);
+
+        transition:
+          transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.5s ease;
+      }
+
+      .photo::before {
+        content: "";
+
+        position: absolute;
+
+        top: -8px;
+        left: 50%;
+
+        width: 60px;
+        height: 18px;
+
+        transform: translateX(-50%) rotate(-2deg);
+
+        background: rgba(255, 238, 146, 0.72);
+      }
+
+      .photo:hover {
+        z-index: 5;
+
+        transform: translateY(-11px) rotate(0deg) scale(1.025) !important;
+
+        box-shadow: 0 30px 60px rgba(42, 118, 153, 0.2);
+      }
+
+      .photo img {
+        display: block;
+
+        width: 100%;
+        height: 240px;
+
+        object-fit: cover;
+
+        border-radius: 4px;
+
+        background: linear-gradient(135deg, #dff5ff, #fff4b4);
+      }
+
+      .caption {
+        padding: 12px 5px 1px;
+
+        color: #57778a;
+
+        font-size: 11px;
+
+        font-weight: 800;
+      }
+
+      .caption span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #a2afb7;
+
+        font-size: 9px;
+
+        font-weight: 500;
+      }
+
+      .p1 {
+        grid-column: span 5;
+        transform: rotate(-3deg);
+      }
+
+      .p2 {
+        grid-column: span 4;
+        transform: rotate(3deg);
+        margin-top: 35px;
+      }
+
+      .p3 {
+        grid-column: span 3;
+        transform: rotate(-2deg);
+      }
+
+      .p3 img {
+        height: 290px;
+      }
+
+      .p4 {
+        grid-column: span 4;
+        transform: rotate(2deg);
+        margin-top: -10px;
+      }
+
+      .p5 {
+        grid-column: span 5;
+        transform: rotate(-3deg);
+        margin-top: 20px;
+      }
+
+      .p6 {
+        grid-column: span 3;
+        transform: rotate(3deg);
+      }
+
+      .p6 img {
+        height: 290px;
+      }
+
+      .p7 {
+        grid-column: span 3;
+        transform: rotate(-2deg);
+      }
+
+      .p8 {
+        grid-column: span 5;
+        transform: rotate(2deg);
+        margin-top: 25px;
+      }
+
+      /* =====================================================
+       TINY THINGS
+    ===================================================== */
+
+      .starter {
+        background: #f8fdff;
+      }
+
+      .starter-grid {
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 16px;
+      }
+
+      .starter-card {
+        min-height: 210px;
+
+        position: relative;
+
+        padding: 24px;
+
+        overflow: hidden;
+
+        border-radius: 27px;
+
+        background: #e4f7ff;
+
+        border: 2px solid #d7f0f8;
+
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+
+      .starter-card:nth-child(2) {
+        background: #fff9d9;
+
+        border-color: #fff0a3;
+      }
+
+      .starter-card:nth-child(3) {
+        background: #f1fbff;
+      }
+
+      .starter-card:nth-child(4) {
+        background: #fffdf0;
+
+        border-color: #fff2b4;
+      }
+
+      .starter-card:hover {
+        transform: translateY(-9px) rotate(1deg);
+
+        box-shadow: 0 20px 40px rgba(60, 135, 160, 0.12);
+      }
+
+      .tiny-top {
+        display: flex;
+
+        justify-content: space-between;
+
+        color: #9ab1bd;
+
+        font-size: 8px;
+
+        font-weight: 800;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+      }
+
+      .starter-icon {
+        position: relative;
+
+        z-index: 2;
+
+        margin-top: 18px;
+
+        font-size: 29px;
+
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .starter-card:hover .starter-icon {
+        transform: rotate(-8deg) scale(1.15) translateY(-3px);
+      }
+
+      .starter-card h3 {
+        position: relative;
+
+        z-index: 2;
+
+        margin-top: 17px;
+
+        color: #315f78;
+
+        font-size: 14px;
+      }
+
+      .starter-card p {
+        position: relative;
+
+        z-index: 2;
+
+        margin-top: 8px;
+
+        color: #81939e;
+
+        font-size: 10px;
+
+        line-height: 1.8;
+      }
+
+      .sticker {
+        position: absolute;
+
+        right: 15px;
+        bottom: 10px;
+
+        color: rgba(67, 129, 154, 0.12);
+
+        font-size: 55px;
+
+        transform: rotate(-10deg);
+      }
+
+      /* =====================================================
+       LITTLE THINGS
+    ===================================================== */
+
+      .little {
+        background: #fffef9;
+      }
+
+      .little-grid {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 18px;
+      }
+
+      .little-card {
+        min-height: 230px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: space-between;
+
+        padding: 25px;
+
+        border-radius: 27px;
+
+        background: white;
+
+        border: 2px dashed #d9eef5;
+
+        transition: 0.4s;
+      }
+
+      .little-card:nth-child(2),
+      .little-card:nth-child(5) {
+        background: #fffdf0;
+
+        border-color: #f7e8a3;
+      }
+
+      .little-card:hover {
+        transform: rotate(-1deg) translateY(-7px);
+
+        box-shadow: 0 20px 45px rgba(60, 130, 150, 0.1);
+      }
+
+      .little-number {
+        color: #9cc8da;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+      }
+
+      .little-card h3 {
+        margin-top: 18px;
+
+        color: #315f78;
+
+        font-size: 15px;
+      }
+
+      .little-card p {
+        margin-top: 9px;
+
+        color: #81939e;
+
+        font-size: 11px;
+
+        line-height: 1.8;
+      }
+
+      .little-emoji {
+        align-self: flex-end;
+
+        font-size: 26px;
+      }
+
+      /* =====================================================
+       FINAL
+    ===================================================== */
+
+      .final {
+        min-height: 80svh;
+
+        display: grid;
+
+        place-items: center;
+
+        position: relative;
+
+        overflow: hidden;
+
+        text-align: center;
+
+        background: linear-gradient(135deg, #dff5ff, #fff5b6);
+      }
+
+      .final-content {
+        position: relative;
+
+        z-index: 2;
+      }
+
+      .final-title {
+        margin-top: 17px;
+
+        color: #285d7a;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: clamp(52px, 9vw, 100px);
+
+        line-height: 0.9;
+
+        letter-spacing: -4px;
+      }
+
+      .final-title span {
+        color: #dfbd32;
+
+        font-style: italic;
+      }
+
+      .final-text {
+        max-width: 500px;
+
+        margin: 22px auto 0;
+
+        color: #728691;
+
+        font-size: 13px;
+
+        line-height: 1.9;
+      }
+
+      .back {
+        display: inline-block;
+
+        margin-top: 27px;
+
+        padding: 13px 20px;
+
+        border-radius: 100px;
+
+        background: white;
+
+        color: #4b7288;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        box-shadow: 0 12px 30px rgba(60, 120, 150, 0.12);
+
+        transition: 0.3s;
+      }
+
+      .back:hover {
+        transform: translateY(-4px);
+      }
+
+      .cloud {
+        position: absolute;
+
+        font-size: 80px;
+
+        opacity: 0.45;
+
+        animation: cloudMove 8s infinite;
+      }
+
+      .cloud-one {
+        top: 17%;
+        left: 4%;
+      }
+
+      .cloud-two {
+        right: 3%;
+        bottom: 17%;
+
+        animation-delay: -3s;
+      }
+
+      /* =====================================================
+       FOOTER
+    ===================================================== */
+
+      footer {
+        padding: 25px;
+
+        text-align: center;
+
+        background: #dff4ff;
+
+        color: #72909f;
+
+        font-size: 9px;
+
+        line-height: 1.8;
+      }
+
+      /* =====================================================
+       CONFETTI
+    ===================================================== */
+
+      .confetti {
+        position: fixed;
+
+        top: -20px;
+
+        z-index: 100000;
+
+        pointer-events: none;
+
+        animation: confettiFall 2.5s forwards;
+      }
+
+      /* =====================================================
+       ANIMATIONS
+    ===================================================== */
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        15% {
+          transform: scale(1.12);
+        }
+
+        30% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes loading {
+        from {
+          transform: translateX(-150%);
+        }
+
+        to {
+          transform: translateX(300%);
+        }
+      }
+
+      @keyframes loginEnter {
+        from {
+          opacity: 0;
+
+          transform: translateY(35px) scale(0.92);
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes lockFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-3deg);
+        }
+
+        50% {
+          transform: translateY(-7px) rotate(3deg);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+
+        50% {
+          transform: translateY(-18px) rotate(8deg);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+
+          transform: translateY(25px);
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes titleEnter {
+        from {
+          opacity: 0;
+
+          transform: translateY(35px) scale(0.95);
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes titleWiggle {
+        0%,
+        90%,
+        100% {
+          transform: rotate(0);
+        }
+
+        94% {
+          transform: rotate(-3deg);
+        }
+
+        97% {
+          transform: rotate(3deg);
+        }
+      }
+
+      @keyframes starFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+
+        50% {
+          transform: translateY(-12px) rotate(15deg);
+        }
+      }
+
+      @keyframes scrollBounce {
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+        }
+
+        50% {
+          transform: translate(-50%, 8px);
+        }
+      }
+
+      @keyframes blobMove {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+
+        50% {
+          transform: translate(25px, -20px) scale(1.08);
+        }
+      }
+
+      @keyframes confettiFall {
+        0% {
+          opacity: 1;
+
+          transform: translateY(0) rotate(0);
+        }
+
+        100% {
+          opacity: 0;
+
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+
+        25% {
+          transform: translateX(-7px);
+        }
+
+        75% {
+          transform: translateX(7px);
+        }
+      }
+
+      @keyframes cloudMove {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+
+        50% {
+          transform: translateX(30px);
+        }
+      }
+
+      @keyframes logoPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes notificationIcon {
+        0% {
+          transform: scale(0.4) rotate(-15deg);
+
+          opacity: 0;
+        }
+
+        70% {
+          transform: scale(1.12) rotate(5deg);
+        }
+
+        100% {
+          transform: scale(1) rotate(0);
+
+          opacity: 1;
+        }
+      }
+
+      @keyframes notificationTimer {
+        from {
+          transform: scaleX(0);
+        }
+
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      /* =====================================================
+       TABLET
+    ===================================================== */
+
+      @media (max-width: 850px) {
+        .starter-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .little-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .photo-grid {
+          gap: 18px;
+        }
+
+        .p1,
+        .p2 {
+          grid-column: span 6;
+        }
+
+        .p3,
+        .p4,
+        .p5,
+        .p6,
+        .p7,
+        .p8 {
+          grid-column: span 4;
+        }
+
+        nav ul {
+          gap: 12px;
+        }
+      }
+
+      /* =====================================================
+       PHONE
+    ===================================================== */
+
+      @media (max-width: 600px) {
+        nav {
+          top: 10px;
+
+          width: calc(100% - 20px);
+
+          padding: 11px 14px 11px 17px;
+        }
+
+        nav ul {
+          display: none;
+        }
+
+        .hero {
+          padding: 120px 18px 80px;
+        }
+
+        .hero-title {
+          font-size: clamp(58px, 18vw, 90px);
+
+          letter-spacing: -4px;
+        }
+
+        .hero-description {
+          font-size: 13px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .hero-button {
+          width: 100%;
+        }
+
+        section {
+          padding: 80px 17px;
+        }
+
+        .section-heading {
+          margin-bottom: 35px;
+        }
+
+        .section-title {
+          font-size: clamp(37px, 11vw, 52px);
+        }
+
+        .game-box {
+          padding: 30px 17px;
+        }
+
+        .game-box h3 {
+          font-size: 27px;
+        }
+
+        .mood-buttons {
+          gap: 8px;
+        }
+
+        .mood-button {
+          padding: 12px 14px;
+        }
+
+        #mood-notification {
+          top: 13px;
+        }
+
+        .notification-icon {
+          width: 39px;
+          height: 39px;
+
+          flex-basis: 39px;
+        }
+
+        .notification-title {
+          font-size: 10px;
+        }
+
+        .notification-text {
+          font-size: 9px;
+        }
+
+        .photo-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .photo {
+          grid-column: span 1 !important;
+
+          margin: 0 !important;
+
+          transform: rotate(0deg) !important;
+        }
+
+        .photo:hover {
+          transform: translateY(-7px) scale(1.015) !important;
+        }
+
+        .photo img,
+        .p3 img,
+        .p6 img {
+          height: 180px;
+        }
+
+        .caption {
+          font-size: 9px;
+        }
+
+        .caption span {
+          font-size: 8px;
+        }
+
+        .starter-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .little-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .login-box {
+          padding: 38px 21px 28px;
+        }
+
+        .login-box h1 {
+          font-size: 38px;
+        }
+
+        .final-title {
+          font-size: clamp(52px, 16vw, 78px);
+
+          letter-spacing: -3px;
+        }
+
+        .cloud {
+          font-size: 55px;
+        }
+      }
+
+      /* =====================================================
+       VERY SMALL PHONE
+    ===================================================== */
+
+      @media (max-width: 380px) {
+        .photo-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .photo img,
+        .p3 img,
+        .p6 img {
+          height: 260px;
+        }
+      }
+
+      /* =====================================================
+       REDUCE MOTION
+    ===================================================== */
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+
+          animation-iteration-count: 1 !important;
+
+          scroll-behavior: auto !important;
+
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="locked">
+    <!-- =====================================================
+       MUSIC
+       Letakkan file lagu di:
+       music/lagu.mp3
+  ===================================================== -->
+
+    <audio id="bgMusic" preload="auto" loop>
+      <source src="Daniel Caesar - Superpowers (Official Audio) - DanielCaesarVEVO (1).mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- =====================================================
+       FLOWERS
+  ===================================================== -->
+
+    <div id="flower-container"></div>
+
+    <!-- =====================================================
+       MOOD NOTIFICATION
+  ===================================================== -->
+
+    <div id="mood-notification">
+      <div class="notification-icon" id="notification-icon">🩵</div>
+
+      <div class="notification-content">
+        <div class="notification-title" id="notification-title">Mood Check</div>
+
+        <div class="notification-text" id="notification-text">Mood kamu sudah dicatat :)</div>
+      </div>
+
+      <button class="notification-close" onclick="closeNotification()">×</button>
+    </div>
+
+    <!-- =====================================================
+       LOADING
+  ===================================================== -->
+
+    <div id="loading">
+      <div class="loader">
+        <div class="loader-icon">🩵</div>
+
+        <div class="loader-text">preparing something...</div>
+
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+       LOGIN
+  ===================================================== -->
+
+    <div id="login">
+      <div class="login-decoration login-d1">☁️</div>
+
+      <div class="login-decoration login-d2">✦</div>
+
+      <div class="login-decoration login-d3">♡</div>
+
+      <div class="login-decoration login-d4">☁️</div>
+
+      <div class="login-box">
+        <div class="lock">🔐</div>
+
+        <div class="login-label">PRIVATE CORNER</div>
+
+        <h1>Hi, <span>Tanisa.</span></h1>
+
+        <p>Sebelum masuk, ada satu hal kecil yang harus kamu tahu dulu.</p>
+
+        <input id="password" type="password" placeholder="secret code..." autocomplete="off" />
+
+        <button class="login-button" onclick="unlock()">buka website ✦</button>
+
+        <div id="wrong">hmm... kayaknya bukan itu 👀</div>
+
+        <div class="hint">jangan lupa senyum :)</div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+       BACKGROUND
+  ===================================================== -->
+
+    <div class="background">
+      <div class="blob blob-one"></div>
+
+      <div class="blob blob-two"></div>
+    </div>
+
+    <!-- =====================================================
+       NAVBAR
+  ===================================================== -->
+
+    <nav id="navbar">
+      <div class="logo">
+        <span class="logo-dot"></span>
+
+        Tanisa Mahya Putri
+
+        <b>♡</b>
+      </div>
+
+      <ul>
+        <li>
+          <a href="#home"> Home </a>
+        </li>
+
+        <li>
+          <a href="#mood"> Mood Check </a>
+        </li>
+
+        <li>
+          <a href="#photos"> Photos </a>
+        </li>
+
+        <li>
+          <a href="#starter"> Tiny Things </a>
+        </li>
+
+        <li>
+          <a href="#little"> Random </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- =====================================================
+       HOME
+  ===================================================== -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-star star-1">✦</div>
+
+        <div class="hero-star star-2">✦</div>
+
+        <div class="badge">
+          <span>✦</span>
+
+          made specifically for Tanisa
+        </div>
+
+        <h1 class="hero-title">
+          Hi,<br />
+
+          <span>Tanisa.</span>
+        </h1>
+
+        <p class="hero-description">
+          Ini cuma website kecil yang Aku buat khusus buat kamuuuu tauuuuu
+          <b>Tanisa Mahya Putri.</b>
+
+          <br /><br />
+
+          Website ini aku buat Cuma pengen bikin sesuatu yang seru buat dilihat.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#mood" class="hero-button blue"> cek mood dulu → </a>
+
+          <a href="#photos" class="hero-button yellow"> lihat foto ↓ </a>
+        </div>
+      </div>
+
+      <div class="scroll">
+        SCROLL
+
+        <span>↓</span>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       MOOD CHECK
+  ===================================================== -->
+
+    <section class="game" id="mood">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="tag">02 — very important</div>
+
+          <h2 class="section-title">Tanisa mood check.</h2>
+
+          <p class="section-description">Sebelum lanjut, kita perlu tahu dulu keadaan Tanisa hari ini. Ini jelas pemeriksaan yang sangat pentingg buatt harii kamuu.</p>
+        </div>
+
+        <div class="game-box reveal">
+          <h3>how are you feeling?</h3>
+
+          <p>Pilih yang paling menggambarkan mood kamu sekarang yawwwww :)</p>
+
+          <div class="mood-buttons">
+            <button class="mood-button" onclick="mood('happy')">😌 lagi happy</button>
+
+            <button class="mood-button" onclick="mood('tired')">😴 agak capek</button>
+
+            <button class="mood-button" onclick="mood('hungry')">🍜 lapar</button>
+
+            <button class="mood-button" onclick="mood('random')">🌀 random aja</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       PHOTOS
+  ===================================================== -->
+
+    <section class="photos" id="photos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="tag">03 — photo dump</div>
+
+          <h2 class="section-title">Tanisa being Tanisa.</h2>
+
+          <p class="section-description">“Bukti-Bukti Keberadaan orang paling ”<b>NYEBELINN </b>. .</p>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo p1 reveal">
+            <img src="TANISA 1.jpeg" alt="Tanisa photo 1" />
+
+            <div class="caption">
+              you’re glowing
+
+              <span> photo no. 01 </span>
+            </div>
+          </div>
+
+          <div class="photo p2 reveal">
+            <img src="TANISA 11.jpeg" alt="Tanisa photo 2" />
+
+            <div class="caption">
+              youu lookk amazinggggg
+
+              <span> photo no. 02 </span>
+            </div>
+          </div>
+
+          <div class="photo p3 reveal">
+            <img src="TANISA 3.jpeg" alt="Tanisa photo 3" />
+
+            <div class="caption">
+              Howww are you realll?
+
+              <span> photo no. 03 </span>
+            </div>
+          </div>
+
+          <div class="photo p4 reveal">
+            <img src="TANISA 4.jpeg" alt="Tanisa photo 4" />
+
+            <div class="caption">
+              so prettyyy
+
+              <span> photo no. 04 </span>
+            </div>
+          </div>
+
+          <div class="photo p5 reveal">
+            <img src="TANISA 6.jpeg" alt="Tanisa photo 5" />
+
+            <div class="caption">
+              one of my favorites.
+
+              <span> photo no. 05 </span>
+            </div>
+          </div>
+
+          <div class="photo p6 reveal">
+            <img src="TANISA 7.jpeg" alt="Tanisa photo 6" />
+
+            <div class="caption">
+              certified moment.
+
+              <span> photo no. 06 </span>
+            </div>
+          </div>
+
+          <div class="photo p7 reveal">
+            <img src="TANISA 9.jpeg" alt="Tanisa photo 7" />
+
+            <div class="caption">
+              my favorite view 💙
+              <span> photo no. 07 </span>
+            </div>
+          </div>
+
+          <div class="photo p8 reveal">
+            <img src="TANISA 8.jpeg" alt="Tanisa photo 8" />
+
+            <div class="caption">
+              It might not be the last one.
+
+              <span> photo no. 08 </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       TINY THINGS ABOUT TANISA
+  ===================================================== -->
+
+    <section class="starter" id="starter">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="tag yellow">04 — tiny things</div>
+
+          <h2 class="section-title">things that feel very Tanisa.</h2>
+
+          <p class="section-description">Beberapa hal kecil yang entah kenapa terasa cocok banget sama Tanisa.</p>
+        </div>
+
+        <div class="starter-grid">
+          <div class="starter-card reveal">
+            <div class="tiny-top">
+              <span>01</span>
+              <span>approved ✓</span>
+            </div>
+
+            <div class="starter-icon">🩵</div>
+
+            <h3>Blue everything.</h3>
+
+            <p>Kalau ada pilihan warna biru, kemungkinan besar itu yang dipilih.</p>
+
+            <div class="sticker">🩵</div>
+          </div>
+
+          <div class="starter-card reveal">
+            <div class="tiny-top">
+              <span>02</span>
+              <span>very Tanisa</span>
+            </div>
+
+            <div class="starter-icon">🎧</div>
+
+            <h3>Song Person.</h3>
+
+            <p>Tinggal pasang lagu, Terus dia kayaknya bakal punya dunia sendiri.</p>
+
+            <div class="sticker">♪</div>
+          </div>
+
+          <div class="starter-card reveal">
+            <div class="tiny-top">
+              <span>03</span>
+              <span>important</span>
+            </div>
+
+            <div class="starter-icon">☀️</div>
+
+            <h3>Good mood collector.</h3>
+
+            <p>Hari yang biasa aja bisa jadi lumayan seru kalau mood-nya bagus.</p>
+
+            <div class="sticker">✦</div>
+          </div>
+
+          <div class="starter-card reveal">
+            <div class="tiny-top">
+              <span>04</span>
+              <span>camera roll</span>
+            </div>
+
+            <div class="starter-icon">📸</div>
+
+            <h3>Hard to take a photo..</h3>
+
+            <p>"Susah banget kalo di foto NGESELINNN PISANN</p>
+
+            <div class="sticker">📸</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       RANDOM LITTLE THINGS
+  ===================================================== -->
+
+    <section class="little" id="little">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="tag yellow">05 — random stuff</div>
+
+          <h2 class="section-title">random things.</h2>
+
+          <p class="section-description">Bukan surat. Bukan juga kata-kata panjang. Cuma beberapa hal kecil yang rasanya sayang kalau nggak ditaruh di sini.</p>
+        </div>
+
+        <div class="little-grid">
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 01</div>
+
+              <h3>You have your own vibe.</h3>
+
+              <p>Susah dijelasin sebenarnya. Tapi ada aja sesuatu yang bikin kamu gampang dikenali.</p>
+            </div>
+
+            <div class="little-emoji">✦</div>
+          </div>
+
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 02</div>
+
+              <h3>Keep the weird parts.</h3>
+
+              <p>Karena justru hal-hal random itu yang bikin kamu... ya, kamu.</p>
+            </div>
+
+            <div class="little-emoji">🌀</div>
+          </div>
+
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 03</div>
+
+              <h3>Keep laughing.</h3>
+
+              <p>Dunia udah cukup serius, jadi kalau ada alasan buat ketawa, ketawa aja.</p>
+            </div>
+
+            <div class="little-emoji">☀️</div>
+          </div>
+
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 04</div>
+
+              <h3>More photos, please.</h3>
+
+              <p>Karena section foto ini masih bisa diisi lagi. Hint.</p>
+            </div>
+
+            <div class="little-emoji">📸</div>
+          </div>
+
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 05</div>
+
+              <h3>Stay curious.</h3>
+
+              <p>Tetap punya banyak hal baru buat dicoba dan banyak cerita buat diceritain.</p>
+            </div>
+
+            <div class="little-emoji">🌤️</div>
+          </div>
+
+          <div class="little-card reveal">
+            <div>
+              <div class="little-number">NO. 06</div>
+
+              <h3>And finally...</h3>
+
+              <p>Semoga hari ini ada sesuatu yang bikin kamu senyum. Walaupun kecil.</p>
+            </div>
+
+            <div class="little-emoji">🩵</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       FINAL
+  ===================================================== -->
+
+    <section class="final">
+      <div class="cloud cloud-one">☁️</div>
+
+      <div class="cloud cloud-two">☁️</div>
+
+      <div class="final-content reveal">
+        <div class="tag">that's it :)</div>
+
+        <h2 class="final-title">
+          See you,<br />
+
+          <span>Tanisa.</span>
+        </h2>
+
+        <p class="final-text">Nggak ada ending yang dramatis. Cuma semoga setelah lihat website random ini, mood kamu jadi sedikit lebih baik.</p>
+
+        <a href="#home" class="back"> ↑ balik ke atas </a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+
+    <footer>
+      made specifically for Tanisa Mahya Putri 🩵
+
+      <br />
+
+      jangan lupa senyum :)
+    </footer>
+
+    <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+    <script>
+      /* =====================================================
+       LOADING
+    ===================================================== */
+
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("loading").classList.add("done");
+        }, 700);
+      });
+
+      /* =====================================================
+       UNLOCK WEBSITE
+    ===================================================== */
+
+      function unlock() {
+        const input = document.getElementById("password");
+
+        const wrong = document.getElementById("wrong");
+
+        const login = document.getElementById("login");
+
+        const navbar = document.getElementById("navbar");
+
+        const music = document.getElementById("bgMusic");
+
+        const button = document.querySelector(".login-button");
+
+        const password = input.value.trim().toLowerCase();
+
+        /* ==============================================
+         PASSWORD BENAR
+      ============================================== */
+
+        if (password === "jangan lupa senyum") {
+          input.disabled = true;
+
+          button.disabled = true;
+
+          button.innerHTML = "sebentar... 🩵";
+
+          /*
+          Delay 1.5 detik
+          supaya transisinya nggak terlalu cepat.
+        */
+
+          setTimeout(function () {
+            /* =========================
+               CLOSE LOGIN
+            ========================= */
+
+            login.classList.add("hide");
+
+            document.body.classList.remove("locked");
+
+            /* =========================
+               NAVBAR
+            ========================= */
+
+            setTimeout(function () {
+              navbar.classList.add("show");
+            }, 500);
+
+            /* =========================
+               MUSIC
+            ========================= */
+
+            if (music) {
+              music.volume = 0.45;
+
+              music.play().catch(function (error) {
+                console.log("Audio gagal:", error);
+              });
+            }
+
+            /* =========================
+               FLOWERS
+            ========================= */
+
+            startFlowers();
+
+            /* =========================
+               CONFETTI
+            ========================= */
+
+            createConfetti();
+          }, 1500);
+        } else {
+          /* ==============================================
+         PASSWORD SALAH
+      ============================================== */
+          wrong.classList.remove("show");
+
+          void wrong.offsetWidth;
+
+          wrong.classList.add("show");
+
+          input.value = "";
+
+          input.focus();
+        }
+      }
+
+      /* =====================================================
+       ENTER KEY LOGIN
+    ===================================================== */
+
+      document.getElementById("password").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          unlock();
+        }
+      });
+
+      /* =====================================================
+       FALLING FLOWERS
+    ===================================================== */
+
+      function startFlowers() {
+        const container = document.getElementById("flower-container");
+
+        const flowers = ["✿", "✽", "❀", "✦", "·", "❁"];
+
+        const sizes = [13, 16, 19, 22, 11];
+
+        function createFlower() {
+          const flower = document.createElement("div");
+
+          const inner = document.createElement("span");
+
+          flower.className = "flower";
+
+          inner.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+          const colors = ["#ffffff", "#bdeaff", "#d9f5ff", "#ffe98f", "#fff7c7", "#9ddcf3"];
+
+          inner.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+          flower.style.left = Math.random() * 100 + "vw";
+
+          flower.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)] + "px";
+
+          flower.style.setProperty("--drift", Math.random() * 220 - 110 + "px");
+
+          flower.style.animationDuration = 6 + Math.random() * 7 + "s";
+
+          inner.style.animationDuration = 1 + Math.random() * 2 + "s";
+
+          flower.appendChild(inner);
+
+          container.appendChild(flower);
+
+          setTimeout(function () {
+            flower.remove();
+          }, 15000);
+        }
+
+        /*
+        Bunga awal.
+      */
+
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createFlower, Math.random() * 3500);
+        }
+
+        /*
+        Bunga terus turun.
+      */
+
+        setInterval(createFlower, 450);
+      }
+
+      /* =====================================================
+       CONFETTI
+    ===================================================== */
+
+      function createConfetti() {
+        const symbols = ["✦", "•", "♡", "✧", "·"];
+
+        for (let i = 0; i < 35; i++) {
+          const piece = document.createElement("div");
+
+          piece.className = "confetti";
+
+          piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+          piece.style.left = Math.random() * 100 + "vw";
+
+          piece.style.fontSize = 8 + Math.random() * 12 + "px";
+
+          piece.style.animationDelay = Math.random() * 0.5 + "s";
+
+          piece.style.animationDuration = 1.8 + Math.random() * 1.5 + "s";
+
+          document.body.appendChild(piece);
+
+          setTimeout(function () {
+            piece.remove();
+          }, 4000);
+        }
+      }
+
+      /* =====================================================
+       MOOD CHECK
+    ===================================================== */
+
+      function mood(type) {
+        const notification = document.getElementById("mood-notification");
+
+        const icon = document.getElementById("notification-icon");
+
+        const title = document.getElementById("notification-title");
+
+        const text = document.getElementById("notification-text");
+
+        const data = {
+          happy: {
+            icon: "😌",
+
+            title: "Mood detected: happy",
+
+            text: "Nah gini dong. Semoga mood bagusnya tahan lama ✦",
+          },
+
+          tired: {
+            icon: "😴",
+
+            title: "Mood detected: agak capek",
+
+            text: "Oke, mode santai dulu. Jangan lupa istirahat ya.",
+          },
+
+          hungry: {
+            icon: "🍜",
+
+            title: "Mood detected: lapar",
+
+            text: "Ini bukan lagi mood check. Ini sudah emergency makan.",
+          },
+
+          random: {
+            icon: "🌀",
+
+            title: "Mood detected: random",
+
+            text: "Sistem bingung, tapi kita terima. Random juga valid.",
+          },
+        };
+
+        const selected = data[type];
+
+        icon.textContent = selected.icon;
+
+        title.textContent = selected.title;
+
+        text.textContent = selected.text;
+
+        notification.classList.remove("show");
+
+        void notification.offsetWidth;
+
+        notification.classList.add("show");
+
+        clearTimeout(window.notificationTimer);
+
+        window.notificationTimer = setTimeout(function () {
+          closeNotification();
+        }, 4200);
+      }
+
+      /* =====================================================
+       CLOSE NOTIFICATION
+    ===================================================== */
+
+      function closeNotification() {
+        document.getElementById("mood-notification").classList.remove("show");
+      }
+
+      /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+
+        {
+          threshold: 0.12,
+        },
+      );
+
+      revealElements.forEach(function (element) {
+        observer.observe(element);
+      });
+
+      /* =====================================================
+       IMAGE FALLBACK
+    ===================================================== */
+
+      document.querySelectorAll(".photo img").forEach(function (img) {
+        img.addEventListener("error", function () {
+          img.style.objectFit = "contain";
+
+          img.style.padding = "25px";
+
+          img.src =
+            "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(`
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="600"
+                    height="500"
+                  >
+
+                    <rect
+                      width="600"
+                      height="500"
+                      fill="#e5f7ff"
+                    />
+
+                    <text
+                      x="50%"
+                      y="48%"
+                      text-anchor="middle"
+                      font-family="Arial"
+                      font-size="25"
+                      fill="#6d92a5"
+                    >
+                      masukin foto 📸
+                    </text>
+
+                    <text
+                      x="50%"
+                      y="58%"
+                      text-anchor="middle"
+                      font-family="Arial"
+                      font-size="15"
+                      fill="#9aabb5"
+                    >
+                      ${img.alt}
+                    </text>
+
+                  </svg>
+
+                `);
+        });
+      });
+
+      /* =====================================================
+       DESKTOP PARALLAX
+    ===================================================== */
+
+      if (window.matchMedia("(min-width: 850px)").matches) {
+        const hero = document.querySelector(".hero-content");
+
+        document.addEventListener("mousemove", function (event) {
+          const x = event.clientX / window.innerWidth - 0.5;
+
+          const y = event.clientY / window.innerHeight - 0.5;
+
+          hero.style.transform = `translate(
+              ${x * 7}px,
+              ${y * 5}px
+            )`;
+        });
+      }
+    </script>
+  </body>
+</html>
+```
